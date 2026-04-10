@@ -34,10 +34,10 @@ namespace QLKS1.GUI
             {
                 MessageBox.Show("Đăng nhập thành công! Chào " + loginAcc.HoTen);
 
-                // Mở Form Main ở đây (Sau khi bạn tạo frmMain)
-                // frmMain f = new frmMain(loginAcc);
-                // this.Hide();
-                // f.ShowDialog();
+                frmMain f = new frmMain(loginAcc); // Truyền tài khoản đã đăng nhập vào đây
+                this.Hide();
+                f.ShowDialog();
+                this.Show();
             }
             else
             {

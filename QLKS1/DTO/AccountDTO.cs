@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace QLKS1.DTO
 {
-    internal class AccountDTO
+    public class AccountDTO
     {
         public int MaTK { get; set; }
         public string TenDangNhap { get; set; }

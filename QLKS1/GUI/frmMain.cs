@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QLKS1.DTO;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,14 +13,130 @@ namespace QLKS1.GUI
 {
     public partial class frmMain : Form
     {
-        public frmMain()
+        public AccountDTO loginAccount;
+        public frmMain(AccountDTO acc)
         {
             InitializeComponent();
+            this.loginAccount = acc;
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void OpenChildForm(Form childForm)
         {
+            // Xóa các control cũ trong Main Panel (ví dụ đặt tên là pnlMainContent)
+            if (pnlMainContent.Controls.Count > 0)
+            {
+                pnlMainContent.Controls.Clear();
+            }
 
+            childForm.TopLevel = false; // Thiết lập Form con không phải là cửa sổ cấp cao nhất
+            childForm.FormBorderStyle = FormBorderStyle.None; // Bỏ viền Form con
+            childForm.Dock = DockStyle.Fill; // Để Form con lấp đầy Main Panel
+
+            pnlMainContent.Controls.Add(childForm); // Thêm Form con vào Panel
+            pnlMainContent.Tag = childForm;
+            childForm.BringToFront();
+            childForm.Show();
+        }
+
+        // Sự kiện Click nút Quản lý Phòng
+        private void btnQuanLyPhong_Click(object sender, EventArgs e)
+        {
+            // Mở Form Quản lý Phòng
+            lblTieuDe.Text = "QUẢN LÝ PHÒNG";
+            OpenChildForm(new frmQuanlp());
+        }
+
+        private void btnTongQuan_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard (Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "TỔNG QUAN";
+            OpenChildForm(new frmTongQuan());
+        }
+
+        private void btnKhachHang_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard(Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "kHÁCH HÀNG";
+            OpenChildForm(new frmKhachHang());
+        }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard(Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "HÓA ĐƠN";
+            OpenChildForm(new frmHoaDon());
+        }
+
+        private void btnDichVu_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard(Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "DỊCH VỤ";
+            OpenChildForm(new frmDichVu());
+        }
+
+        private void btnThongKe_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard(Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "THỐNG KÊ";
+            OpenChildForm(new frmThongKe());
+        }
+
+        private void btnTaiKhoan_Click(object sender, EventArgs e)
+        {
+            // Mở Form Dashboard(Bạn cần tạo Form này trước)
+            lblTieuDe.Text = "TÀI KHOẢN";
+            OpenChildForm(new frmTaiKhoan());
+        }
+
+        private void frmMain_Load(object sender, EventArgs e)
+        {
+            // Giả sử bạn đã nhận đối tượng loginAccount từ Form Login
+            // loginAccount được khai báo ở đầu class: public AccountDTO loginAccount;
+
+            if (loginAccount != null)
+            {
+                // Kiểm tra loại tài khoản (so sánh với tên loại trong CSDL của bạn)
+                if (loginAccount.LoaiTaiKhoan != "Admin")
+                {
+                    // Ẩn Panel chứa các nút Quản trị
+                    pnlAdminMenu.Visible = false;
+                }
+            }
+
+            if (loginAccount != null)
+            {
+                // Hiển thị họ tên từ DTO lên Header
+                lblHoTen.Text = "Xin chào, " + loginAccount.HoTen;
+            }
+        }
+
+        private void btnDangXuat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                this.Close(); // Đóng Form Main để quay lại Login
+            }
+        }
+
+        // Hàm dùng chung để "nhúng" Form con vào Panel chính
+        private void MoFormCon(Form formCon)
+        {
+            // 1. Xóa bỏ nội dung cũ đang hiển thị trong Panel
+            if (pnlNoiDungChinh.Controls.Count > 0)
+            {
+                pnlNoiDungChinh.Controls.Clear();
+            }
+
+            // 2. Cấu hình Form con để nó có thể nằm gọn trong Panel
+            formCon.TopLevel = false;            // Bắt buộc: Để Form không nhảy ra ngoài
+            formCon.FormBorderStyle = FormBorderStyle.None; // Bỏ thanh tiêu đề của Form con
+            formCon.Dock = DockStyle.Fill;       // Để Form con lấp đầy Panel chính
+
+            // 3. Thêm Form con vào Panel và hiển thị
+            pnlNoiDungChinh.Controls.Add(formCon);
+            pnlNoiDungChinh.Tag = formCon;
+            formCon.BringToFront();
+            formCon.Show();
         }
     }
 }
