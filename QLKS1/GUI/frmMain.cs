@@ -43,7 +43,7 @@ namespace QLKS1.GUI
         {
             // Mở Form Quản lý Phòng
             lblTieuDe.Text = "QUẢN LÝ PHÒNG";
-            OpenChildForm(new frmQuanlp());
+            OpenChildForm(new frmQuanLyPhong());
         }
 
         private void btnTongQuan_Click(object sender, EventArgs e)

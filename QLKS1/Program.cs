@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QLKS1.GUI;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace QLKS1
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmCreen());
+            Application.Run(new frmMain());
         }
     }
 }
