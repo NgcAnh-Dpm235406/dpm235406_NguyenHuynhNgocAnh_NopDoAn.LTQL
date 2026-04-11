@@ -27,22 +27,23 @@ namespace QLKS1.GUI
         {
             try
             {
-                // 1. Cập nhật các con số thống kê nhanh
+                // 1. Thống kê số lượng (Các ô màu)
                 lblPhongTrong.Text = TongQuanDAO.LaySoLuongTheoTrangThai("Trống").ToString();
                 lblPhongCoKhach.Text = TongQuanDAO.LaySoLuongTheoTrangThai("Có khách").ToString();
                 lblPhongDaDat.Text = TongQuanDAO.LaySoLuongTheoTrangThai("Đã đặt").ToString();
 
-                // 2. Cập nhật doanh thu (định dạng số có dấu phẩy)
+                // 2. Thống kê doanh thu
                 double doanhThu = TongQuanDAO.LayDoanhThuNgay();
                 lblDoanhThu.Text = doanhThu.ToString("N0") + " VNĐ";
 
-                // 3. Đổ dữ liệu vào bảng DataGridView (dgvPhong)
+                // 3. Xử lý DataGridView dgvPhong
                 DataTable dt = TongQuanDAO.LayDanhSachPhongTongQuan();
 
-                dgvPhong.AutoGenerateColumns = false; // Không cho tự tạo cột mới
-                dgvPhong.DataSource = dt;
+                // Vô hiệu hóa tự tạo cột để tránh bảng bị rối
+                dgvPhong.AutoGenerateColumns = false;
 
-                // Gán lại DataPropertyName cho đúng với câu SQL ở trên
+                // KHỚP NỐI DỮ LIỆU (Dựa trên file Designer của Ngọc Anh)
+                // Lưu ý: Nếu trong Designer bạn đặt tên khác, hãy đổi chữ trong ngoặc ["..."]
                 if (dgvPhong.Columns["MaPhong"] != null) dgvPhong.Columns["MaPhong"].DataPropertyName = "MaPhong";
                 if (dgvPhong.Columns["TenPhong"] != null) dgvPhong.Columns["TenPhong"].DataPropertyName = "TenPhong";
                 if (dgvPhong.Columns["TenLoai"] != null) dgvPhong.Columns["TenLoai"].DataPropertyName = "TenLoai";
@@ -50,19 +51,29 @@ namespace QLKS1.GUI
                 if (dgvPhong.Columns["NgayCheckOutDuKien"] != null) dgvPhong.Columns["NgayCheckOutDuKien"].DataPropertyName = "NgayCheckOutDuKien";
                 if (dgvPhong.Columns["TrangThai"] != null) dgvPhong.Columns["TrangThai"].DataPropertyName = "TrangThai";
 
-                // Tự động giãn các cột cho vừa khung hình
-                dgvPhong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                dgvPhong.DataSource = dt;
 
-                // Định dạng ngày tháng
+                // Định dạng hiển thị ngày cho đẹp
                 if (dgvPhong.Columns["NgayCheckOutDuKien"] != null)
                 {
-                    dgvPhong.Columns["NgayCheckOutDuKien"].DefaultCellStyle.Format = "dd/MM/yyyy";
+                    dgvPhong.Columns["NgayCheckOutDuKien"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                 }
             }
             catch (Exception ex)
             {
-                // Thông báo nếu có lỗi kết nối CSDL
-                MessageBox.Show("Lỗi hiển thị dữ liệu: " + ex.Message, "Thông báo");
+                MessageBox.Show("Có lỗi khi tải dữ liệu: " + ex.Message);
+            }
+        }
+
+        private void dgvPhong_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            // Giả sử cột trạng thái là cột cuối cùng (index 5)
+            if (dgvPhong.Columns[e.ColumnIndex].Name == "TrangThai" && e.Value != null)
+            {
+                string tt = e.Value.ToString();
+                if (tt == "Trống") e.CellStyle.ForeColor = System.Drawing.Color.Green;
+                else if (tt == "Có khách") e.CellStyle.ForeColor = System.Drawing.Color.Red;
+                else if (tt == "Đã đặt") e.CellStyle.ForeColor = System.Drawing.Color.Orange;
             }
         }
     }

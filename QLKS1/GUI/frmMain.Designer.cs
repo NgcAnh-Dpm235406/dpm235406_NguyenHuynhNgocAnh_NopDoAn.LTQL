@@ -40,7 +40,6 @@
             this.btnDangXuat = new Guna.UI2.WinForms.Guna2Button();
             this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.btnTaiKhoan = new Guna.UI2.WinForms.Guna2TileButton();
-            this.btnThongKe = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnDichVu = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnHoaDon = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnKhachHang = new Guna.UI2.WinForms.Guna2TileButton();
@@ -73,7 +72,6 @@
             // pnlMainContent
             // 
             this.pnlMainContent.Controls.Add(this.btnTaiKhoan);
-            this.pnlMainContent.Controls.Add(this.btnThongKe);
             this.pnlMainContent.Controls.Add(this.btnDichVu);
             this.pnlMainContent.Controls.Add(this.btnHoaDon);
             this.pnlMainContent.Controls.Add(this.btnKhachHang);
@@ -211,35 +209,12 @@
             this.btnTaiKhoan.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnTaiKhoan.ImageOffset = new System.Drawing.Point(3, 19);
             this.btnTaiKhoan.ImageSize = new System.Drawing.Size(30, 30);
-            this.btnTaiKhoan.Location = new System.Drawing.Point(0, 303);
+            this.btnTaiKhoan.Location = new System.Drawing.Point(0, 251);
             this.btnTaiKhoan.Name = "btnTaiKhoan";
             this.btnTaiKhoan.Size = new System.Drawing.Size(194, 57);
             this.btnTaiKhoan.TabIndex = 11;
             this.btnTaiKhoan.Text = "Tài khoản";
             this.btnTaiKhoan.TextOffset = new System.Drawing.Point(0, -15);
-            // 
-            // btnThongKe
-            // 
-            this.btnThongKe.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            this.btnThongKe.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
-            this.btnThongKe.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnThongKe.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnThongKe.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnThongKe.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnThongKe.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnThongKe.FillColor = System.Drawing.Color.Transparent;
-            this.btnThongKe.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThongKe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(236)))), ((int)(((byte)(240)))), ((int)(((byte)(241)))));
-            this.btnThongKe.Image = global::QLKS1.Properties.Resources.TGKE_removebg_preview;
-            this.btnThongKe.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnThongKe.ImageOffset = new System.Drawing.Point(3, 19);
-            this.btnThongKe.ImageSize = new System.Drawing.Size(30, 30);
-            this.btnThongKe.Location = new System.Drawing.Point(0, 251);
-            this.btnThongKe.Name = "btnThongKe";
-            this.btnThongKe.Size = new System.Drawing.Size(194, 52);
-            this.btnThongKe.TabIndex = 10;
-            this.btnThongKe.Text = "Thống kê";
-            this.btnThongKe.TextOffset = new System.Drawing.Point(0, -15);
             // 
             // btnDichVu
             // 
@@ -416,6 +391,5 @@
         private Guna.UI2.WinForms.Guna2Button btnDangXuat;
         private System.Windows.Forms.Panel pnlNoiDungChinh;
         private Guna.UI2.WinForms.Guna2TileButton btnTaiKhoan;
-        private Guna.UI2.WinForms.Guna2TileButton btnThongKe;
     }
 }
