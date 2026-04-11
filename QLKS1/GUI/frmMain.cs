@@ -99,7 +99,7 @@ namespace QLKS1.GUI
                 if (loginAccount.LoaiTaiKhoan != "Admin")
                 {
                     // Ẩn Panel chứa các nút Quản trị
-                    pnlAdminMenu.Visible = false;
+                    //pnlAdminMenu.Visible = false;
                 }
             }
 
@@ -153,6 +153,17 @@ namespace QLKS1.GUI
         private void lblTieuDe_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnTongQuan_Click_1(object sender, EventArgs e)
+        {
+            lblTieuDe.Text = "TỔNG QUAN";
+
+            // Khởi tạo Form con
+            frmTongQuan f = new frmTongQuan();
+
+            // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
+            OpenChildForm(f);
         }
     }
 }
