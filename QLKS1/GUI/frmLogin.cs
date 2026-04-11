@@ -61,5 +61,7 @@ namespace QLKS1.GUI
         {
             txtMatKhau.UseSystemPasswordChar = true;
         }
+
+        
     }
 }

@@ -10,40 +10,49 @@ namespace QLKS1.DAO
 {
     internal class DataProvider
     {
-        // Thay "QLKS_Data" bằng tên CSDL thật của bạn
-        private string connectionSTR = @"Data Source=.\sqlexpress;Initial Catalog=DB_qlks;Integrated Security=True";
+        public static object Instance { get; internal set; }
 
-        private static DataProvider instance;
-        public static DataProvider Instance
+        // Hàm mở kết nối - Sửa chuỗi kết nối khớp với Database QLKS2 của bạn
+        public static SqlConnection MoKetNoi()
         {
-            get { if (instance == null) instance = new DataProvider(); return DataProvider.instance; }
-            private set { DataProvider.instance = value; }
-        }
-        private DataProvider() { }
-
-        public DataTable ExecuteQuery(string query)
-        {
-            DataTable data = new DataTable();
-            using (SqlConnection connection = new SqlConnection(connectionSTR))
-            {
-                connection.Open();
-                SqlCommand command = new SqlCommand(query, connection);
-                SqlDataAdapter adapter = new SqlDataAdapter(command);
-                adapter.Fill(data);
-            }
-            return data;
+            string s = @"Server=LAPTOP-EBQCS1LL;Database=QLKS2;Integrated Security=True;";
+            SqlConnection KetNoi = new SqlConnection(s);
+            KetNoi.Open();
+            return KetNoi;
         }
 
-        public int ExecuteNonQuery(string query)
+        // Hàm đóng kết nối
+        public static void DongKetNoi(SqlConnection KetNoi)
         {
-            int data = 0;
-            using (SqlConnection connection = new SqlConnection(connectionSTR))
+            if (KetNoi != null && KetNoi.State == ConnectionState.Open)
             {
-                connection.Open();
-                SqlCommand command = new SqlCommand(query, connection);
-                data = command.ExecuteNonQuery();
+                KetNoi.Close();
             }
-            return data;
+        }
+
+        // Thực hiện truy vấn trả về bảng dữ liệu (Thay thế cho ExecuteQuery)
+        public static DataTable TruyVanLayDuLieu(string sTruyVan, SqlConnection KetNoi)
+        {
+            SqlDataAdapter da = new SqlDataAdapter(sTruyVan, KetNoi);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
+
+        // Thực hiện truy vấn không trả về dữ liệu (Thay thế cho ExecuteNonQuery)
+        public static bool TruyVanKhongLayDuLieu(string sTruyVan, SqlConnection KetNoi)
+        {
+            try
+            {
+                SqlCommand cm = new SqlCommand(sTruyVan, KetNoi);
+                int kq = cm.ExecuteNonQuery();
+                return kq > 0; // Trả về true nếu có ít nhất 1 dòng bị ảnh hưởng
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Lỗi SQL: " + ex.Message);
+                return false;
+            }
         }
     }
 }

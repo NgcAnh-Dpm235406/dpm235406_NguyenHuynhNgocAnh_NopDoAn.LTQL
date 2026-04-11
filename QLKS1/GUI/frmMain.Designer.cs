@@ -131,6 +131,7 @@
             // 
             // plnTieuDe
             // 
+            this.plnTieuDe.BorderThickness = 1;
             this.plnTieuDe.Controls.Add(this.btnDangXuat);
             this.plnTieuDe.Controls.Add(this.lblHoTen);
             this.plnTieuDe.Controls.Add(this.guna2PictureBox1);
@@ -196,6 +197,7 @@
             // btnTaiKhoan
             // 
             this.btnTaiKhoan.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnTaiKhoan.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnTaiKhoan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnTaiKhoan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnTaiKhoan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -218,6 +220,7 @@
             // btnThongKe
             // 
             this.btnThongKe.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnThongKe.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnThongKe.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnThongKe.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnThongKe.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -240,6 +243,7 @@
             // btnDichVu
             // 
             this.btnDichVu.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnDichVu.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnDichVu.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnDichVu.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnDichVu.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -262,6 +266,7 @@
             // btnHoaDon
             // 
             this.btnHoaDon.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnHoaDon.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnHoaDon.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnHoaDon.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnHoaDon.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -284,6 +289,7 @@
             // btnKhachHang
             // 
             this.btnKhachHang.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnKhachHang.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnKhachHang.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnKhachHang.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnKhachHang.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -306,6 +312,7 @@
             // btnQuanlyp
             // 
             this.btnQuanlyp.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
+            this.btnQuanlyp.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnQuanlyp.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnQuanlyp.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnQuanlyp.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -328,7 +335,7 @@
             // btnTongQuan
             // 
             this.btnTongQuan.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton;
-            this.btnTongQuan.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(152)))), ((int)(((byte)(219)))));
+            this.btnTongQuan.CheckedState.FillColor = System.Drawing.Color.DeepSkyBlue;
             this.btnTongQuan.CheckedState.Image = global::QLKS1.Properties.Resources.tongquan;
             this.btnTongQuan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnTongQuan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
