@@ -17,7 +17,7 @@ namespace QLKS1
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmQuanLyPhong());
+            Application.Run(new frmMain(null));
         }
     }
 }

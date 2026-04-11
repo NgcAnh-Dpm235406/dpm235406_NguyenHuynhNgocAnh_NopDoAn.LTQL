@@ -2,23 +2,33 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Forms; // Thêm để dùng MessageBox
 
 namespace QLKS1.DAO
 {
-    internal class DataProvider
+    // Đổi 'internal' thành 'public' để các class ở GUI hoặc Bus có thể sử dụng
+    public class DataProvider
     {
-        public static object Instance { get; internal set; }
+        // Chuỗi kết nối nên để làm biến dùng chung để dễ sửa
+        private static string connectionString = @"Server=LAPTOP-EBQCS1LL;Database=QLKS2;Integrated Security=True;";
 
-        // Hàm mở kết nối - Sửa chuỗi kết nối khớp với Database QLKS2 của bạn
+        // Hàm mở kết nối
         public static SqlConnection MoKetNoi()
         {
-            string s = @"Server=LAPTOP-EBQCS1LL;Database=QLKS2;Integrated Security=True;";
-            SqlConnection KetNoi = new SqlConnection(s);
-            KetNoi.Open();
-            return KetNoi;
+            try
+            {
+                SqlConnection KetNoi = new SqlConnection(connectionString);
+                if (KetNoi.State == ConnectionState.Closed)
+                {
+                    KetNoi.Open();
+                }
+                return KetNoi;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể kết nối CSDL: " + ex.Message);
+                return null;
+            }
         }
 
         // Hàm đóng kết nối
@@ -27,31 +37,54 @@ namespace QLKS1.DAO
             if (KetNoi != null && KetNoi.State == ConnectionState.Open)
             {
                 KetNoi.Close();
+                KetNoi.Dispose(); // Giải phóng bộ nhớ
             }
         }
 
-        // Thực hiện truy vấn trả về bảng dữ liệu (Thay thế cho ExecuteQuery)
-        public static DataTable TruyVanLayDuLieu(string sTruyVan, SqlConnection KetNoi)
+        // Thực hiện truy vấn SELECT (Trả về DataTable)
+        public static DataTable TruyVanLayDuLieu(string sTruyVan)
         {
-            SqlDataAdapter da = new SqlDataAdapter(sTruyVan, KetNoi);
             DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
-        }
+            SqlConnection con = MoKetNoi();
+            if (con == null) return null;
 
-        // Thực hiện truy vấn không trả về dữ liệu (Thay thế cho ExecuteNonQuery)
-        public static bool TruyVanKhongLayDuLieu(string sTruyVan, SqlConnection KetNoi)
-        {
             try
             {
-                SqlCommand cm = new SqlCommand(sTruyVan, KetNoi);
-                int kq = cm.ExecuteNonQuery();
-                return kq > 0; // Trả về true nếu có ít nhất 1 dòng bị ảnh hưởng
+                SqlDataAdapter da = new SqlDataAdapter(sTruyVan, con);
+                da.Fill(dt);
             }
             catch (Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("Lỗi SQL: " + ex.Message);
+                MessageBox.Show("Lỗi lấy dữ liệu: " + ex.Message);
+            }
+            finally
+            {
+                DongKetNoi(con);
+            }
+            return dt;
+        }
+
+        // Thực hiện truy vấn INSERT, UPDATE, DELETE (Trả về bool)
+        public static bool TruyVanKhongLayDuLieu(string sTruyVan)
+        {
+            SqlConnection con = MoKetNoi();
+            if (con == null) return false;
+
+            try
+            {
+                SqlCommand cm = new SqlCommand(sTruyVan, con);
+                int kq = cm.ExecuteNonQuery();
+                return kq > 0;
+            }
+            catch (SqlException ex)
+            {
+                // Bắt lỗi cụ thể từ SQL (như lỗi CHECK constraint bạn gặp)
+                MessageBox.Show("Lỗi SQL: " + ex.Message);
                 return false;
+            }
+            finally
+            {
+                DongKetNoi(con);
             }
         }
     }

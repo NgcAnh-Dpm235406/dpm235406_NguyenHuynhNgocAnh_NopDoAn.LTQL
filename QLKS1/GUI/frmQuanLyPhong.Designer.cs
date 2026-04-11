@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnLuu = new Guna.UI2.WinForms.Guna2Button();
             this.txtTienTT = new Guna.UI2.WinForms.Guna2TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.cboTrangThai = new Guna.UI2.WinForms.Guna2ComboBox();
@@ -42,7 +43,7 @@
             this.btnSua = new Guna.UI2.WinForms.Guna2Button();
             this.btnXoa = new Guna.UI2.WinForms.Guna2Button();
             this.btnThem = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnThanhToan = new Guna.UI2.WinForms.Guna2Button();
             this.cboLoaiPhong = new Guna.UI2.WinForms.Guna2ComboBox();
             this.txtGiaNgay = new Guna.UI2.WinForms.Guna2TextBox();
             this.txtTenPhong = new Guna.UI2.WinForms.Guna2TextBox();
@@ -52,14 +53,16 @@
             this.label1 = new System.Windows.Forms.Label();
             this.flpDanhSachPhong = new System.Windows.Forms.FlowLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnLuu = new Guna.UI2.WinForms.Guna2Button();
+            this.btnThoat = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Panel1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // guna2Panel1
             // 
-            this.guna2Panel1.BorderThickness = 2;
+            this.guna2Panel1.BorderRadius = 1;
+            this.guna2Panel1.BorderThickness = 5;
+            this.guna2Panel1.Controls.Add(this.btnThoat);
             this.guna2Panel1.Controls.Add(this.btnLuu);
             this.guna2Panel1.Controls.Add(this.txtTienTT);
             this.guna2Panel1.Controls.Add(this.label8);
@@ -74,7 +77,7 @@
             this.guna2Panel1.Controls.Add(this.btnSua);
             this.guna2Panel1.Controls.Add(this.btnXoa);
             this.guna2Panel1.Controls.Add(this.btnThem);
-            this.guna2Panel1.Controls.Add(this.guna2Button1);
+            this.guna2Panel1.Controls.Add(this.btnThanhToan);
             this.guna2Panel1.Controls.Add(this.cboLoaiPhong);
             this.guna2Panel1.Controls.Add(this.txtGiaNgay);
             this.guna2Panel1.Controls.Add(this.txtTenPhong);
@@ -83,10 +86,30 @@
             this.guna2Panel1.Controls.Add(this.label2);
             this.guna2Panel1.Controls.Add(this.label1);
             this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.guna2Panel1.Location = new System.Drawing.Point(505, 0);
+            this.guna2Panel1.Location = new System.Drawing.Point(382, 0);
             this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(413, 529);
+            this.guna2Panel1.Size = new System.Drawing.Size(449, 529);
             this.guna2Panel1.TabIndex = 1;
+            // 
+            // btnLuu
+            // 
+            this.btnLuu.BackColor = System.Drawing.Color.White;
+            this.btnLuu.BorderColor = System.Drawing.Color.DodgerBlue;
+            this.btnLuu.BorderRadius = 10;
+            this.btnLuu.BorderThickness = 2;
+            this.btnLuu.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnLuu.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnLuu.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnLuu.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnLuu.FillColor = System.Drawing.Color.White;
+            this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnLuu.ForeColor = System.Drawing.Color.Black;
+            this.btnLuu.Location = new System.Drawing.Point(22, 449);
+            this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new System.Drawing.Size(91, 41);
+            this.btnLuu.TabIndex = 32;
+            this.btnLuu.Text = "Lưu";
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             // 
             // txtTienTT
             // 
@@ -105,8 +128,9 @@
             this.txtTienTT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTienTT.Name = "txtTienTT";
             this.txtTienTT.PlaceholderText = "";
+            this.txtTienTT.ReadOnly = true;
             this.txtTienTT.SelectedText = "";
-            this.txtTienTT.Size = new System.Drawing.Size(186, 29);
+            this.txtTienTT.Size = new System.Drawing.Size(258, 29);
             this.txtTienTT.TabIndex = 31;
             // 
             // label8
@@ -132,7 +156,7 @@
             this.cboTrangThai.ItemHeight = 30;
             this.cboTrangThai.Location = new System.Drawing.Point(134, 282);
             this.cboTrangThai.Name = "cboTrangThai";
-            this.cboTrangThai.Size = new System.Drawing.Size(186, 36);
+            this.cboTrangThai.Size = new System.Drawing.Size(258, 36);
             this.cboTrangThai.TabIndex = 29;
             // 
             // txtGio
@@ -152,8 +176,9 @@
             this.txtGio.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGio.Name = "txtGio";
             this.txtGio.PlaceholderText = "";
+            this.txtGio.ReadOnly = true;
             this.txtGio.SelectedText = "";
-            this.txtGio.Size = new System.Drawing.Size(186, 29);
+            this.txtGio.Size = new System.Drawing.Size(258, 29);
             this.txtGio.TabIndex = 28;
             // 
             // label7
@@ -182,8 +207,9 @@
             this.txtNgay.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtNgay.Name = "txtNgay";
             this.txtNgay.PlaceholderText = "";
+            this.txtNgay.ReadOnly = true;
             this.txtNgay.SelectedText = "";
-            this.txtNgay.Size = new System.Drawing.Size(186, 29);
+            this.txtNgay.Size = new System.Drawing.Size(258, 29);
             this.txtNgay.TabIndex = 26;
             // 
             // label6
@@ -212,8 +238,9 @@
             this.txtGiaGio.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGiaGio.Name = "txtGiaGio";
             this.txtGiaGio.PlaceholderText = "";
+            this.txtGiaGio.ReadOnly = true;
             this.txtGiaGio.SelectedText = "";
-            this.txtGiaGio.Size = new System.Drawing.Size(186, 29);
+            this.txtGiaGio.Size = new System.Drawing.Size(258, 29);
             this.txtGiaGio.TabIndex = 24;
             // 
             // label5
@@ -237,11 +264,12 @@
             this.btnDatPhong.FillColor = System.Drawing.Color.White;
             this.btnDatPhong.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDatPhong.ForeColor = System.Drawing.Color.Black;
-            this.btnDatPhong.Location = new System.Drawing.Point(326, 152);
+            this.btnDatPhong.Location = new System.Drawing.Point(278, 449);
             this.btnDatPhong.Name = "btnDatPhong";
-            this.btnDatPhong.Size = new System.Drawing.Size(121, 41);
+            this.btnDatPhong.Size = new System.Drawing.Size(114, 41);
             this.btnDatPhong.TabIndex = 22;
             this.btnDatPhong.Text = "Đặt phòng";
+            this.btnDatPhong.Click += new System.EventHandler(this.btnDatPhong_Click);
             // 
             // btnSua
             // 
@@ -256,11 +284,12 @@
             this.btnSua.FillColor = System.Drawing.Color.White;
             this.btnSua.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnSua.ForeColor = System.Drawing.Color.Black;
-            this.btnSua.Location = new System.Drawing.Point(252, 393);
+            this.btnSua.Location = new System.Drawing.Point(230, 388);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(91, 41);
             this.btnSua.TabIndex = 21;
             this.btnSua.Text = "Sửa";
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnXoa
             // 
@@ -275,11 +304,12 @@
             this.btnXoa.FillColor = System.Drawing.Color.White;
             this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnXoa.ForeColor = System.Drawing.Color.Black;
-            this.btnXoa.Location = new System.Drawing.Point(149, 393);
+            this.btnXoa.Location = new System.Drawing.Point(127, 388);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(91, 41);
             this.btnXoa.TabIndex = 20;
             this.btnXoa.Text = "Xóa";
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // btnThem
             // 
@@ -294,30 +324,31 @@
             this.btnThem.FillColor = System.Drawing.Color.White;
             this.btnThem.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnThem.ForeColor = System.Drawing.Color.Black;
-            this.btnThem.Location = new System.Drawing.Point(43, 393);
+            this.btnThem.Location = new System.Drawing.Point(21, 388);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(91, 41);
             this.btnThem.TabIndex = 19;
             this.btnThem.Text = "Thêm";
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
-            // guna2Button1
+            // btnThanhToan
             // 
-            this.guna2Button1.BorderColor = System.Drawing.Color.Yellow;
-            this.guna2Button1.BorderRadius = 10;
-            this.guna2Button1.BorderThickness = 2;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.FillColor = System.Drawing.Color.White;
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button1.ForeColor = System.Drawing.Color.Black;
-            this.guna2Button1.Location = new System.Drawing.Point(188, 449);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.Size = new System.Drawing.Size(121, 41);
-            this.guna2Button1.TabIndex = 18;
-            this.guna2Button1.Text = "Thanh Toán";
+            this.btnThanhToan.BorderColor = System.Drawing.Color.Yellow;
+            this.btnThanhToan.BorderRadius = 10;
+            this.btnThanhToan.BorderThickness = 2;
+            this.btnThanhToan.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnThanhToan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnThanhToan.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnThanhToan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnThanhToan.FillColor = System.Drawing.Color.White;
+            this.btnThanhToan.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnThanhToan.ForeColor = System.Drawing.Color.Black;
+            this.btnThanhToan.Location = new System.Drawing.Point(134, 449);
+            this.btnThanhToan.Name = "btnThanhToan";
+            this.btnThanhToan.Size = new System.Drawing.Size(121, 41);
+            this.btnThanhToan.TabIndex = 18;
+            this.btnThanhToan.Text = "Thanh Toán";
+            this.btnThanhToan.Click += new System.EventHandler(this.btnThanhToan_Click);
             // 
             // cboLoaiPhong
             // 
@@ -333,7 +364,7 @@
             this.cboLoaiPhong.ItemHeight = 30;
             this.cboLoaiPhong.Location = new System.Drawing.Point(134, 64);
             this.cboLoaiPhong.Name = "cboLoaiPhong";
-            this.cboLoaiPhong.Size = new System.Drawing.Size(186, 36);
+            this.cboLoaiPhong.Size = new System.Drawing.Size(258, 36);
             this.cboLoaiPhong.TabIndex = 17;
             // 
             // txtGiaNgay
@@ -353,8 +384,9 @@
             this.txtGiaNgay.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGiaNgay.Name = "txtGiaNgay";
             this.txtGiaNgay.PlaceholderText = "";
+            this.txtGiaNgay.ReadOnly = true;
             this.txtGiaNgay.SelectedText = "";
-            this.txtGiaNgay.Size = new System.Drawing.Size(186, 29);
+            this.txtGiaNgay.Size = new System.Drawing.Size(258, 29);
             this.txtGiaNgay.TabIndex = 15;
             this.txtGiaNgay.TextChanged += new System.EventHandler(this.txtGiaNgay_TextChanged);
             // 
@@ -375,8 +407,9 @@
             this.txtTenPhong.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTenPhong.Name = "txtTenPhong";
             this.txtTenPhong.PlaceholderText = "";
+            this.txtTenPhong.ReadOnly = true;
             this.txtTenPhong.SelectedText = "";
-            this.txtTenPhong.Size = new System.Drawing.Size(186, 29);
+            this.txtTenPhong.Size = new System.Drawing.Size(258, 29);
             this.txtTenPhong.TabIndex = 14;
             // 
             // label4
@@ -418,10 +451,10 @@
             // flpDanhSachPhong
             // 
             this.flpDanhSachPhong.AutoScroll = true;
-            this.flpDanhSachPhong.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpDanhSachPhong.Dock = System.Windows.Forms.DockStyle.Left;
             this.flpDanhSachPhong.Location = new System.Drawing.Point(0, 0);
             this.flpDanhSachPhong.Name = "flpDanhSachPhong";
-            this.flpDanhSachPhong.Size = new System.Drawing.Size(505, 529);
+            this.flpDanhSachPhong.Size = new System.Drawing.Size(376, 529);
             this.flpDanhSachPhong.TabIndex = 0;
             // 
             // panel1
@@ -429,33 +462,34 @@
             this.panel1.Controls.Add(this.flpDanhSachPhong);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(505, 529);
+            this.panel1.Size = new System.Drawing.Size(378, 529);
             this.panel1.TabIndex = 2;
             // 
-            // btnLuu
+            // btnThoat
             // 
-            this.btnLuu.BackColor = System.Drawing.Color.White;
-            this.btnLuu.BorderColor = System.Drawing.Color.RoyalBlue;
-            this.btnLuu.BorderRadius = 10;
-            this.btnLuu.BorderThickness = 2;
-            this.btnLuu.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnLuu.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnLuu.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnLuu.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnLuu.FillColor = System.Drawing.Color.White;
-            this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnLuu.ForeColor = System.Drawing.Color.Black;
-            this.btnLuu.Location = new System.Drawing.Point(76, 449);
-            this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(91, 41);
-            this.btnLuu.TabIndex = 32;
-            this.btnLuu.Text = "Lưu";
+            this.btnThoat.BackColor = System.Drawing.Color.White;
+            this.btnThoat.BorderColor = System.Drawing.Color.DarkKhaki;
+            this.btnThoat.BorderRadius = 10;
+            this.btnThoat.BorderThickness = 2;
+            this.btnThoat.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnThoat.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnThoat.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnThoat.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnThoat.FillColor = System.Drawing.Color.White;
+            this.btnThoat.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnThoat.ForeColor = System.Drawing.Color.Black;
+            this.btnThoat.Location = new System.Drawing.Point(339, 388);
+            this.btnThoat.Name = "btnThoat";
+            this.btnThoat.Size = new System.Drawing.Size(91, 41);
+            this.btnThoat.TabIndex = 33;
+            this.btnThoat.Text = "Thoát";
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
             // frmQuanLyPhong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(918, 529);
+            this.ClientSize = new System.Drawing.Size(831, 529);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.guna2Panel1);
             this.Name = "frmQuanLyPhong";
@@ -479,7 +513,7 @@
         private Guna.UI2.WinForms.Guna2TextBox txtTenPhong;
         private System.Windows.Forms.Panel panel1;
         private Guna.UI2.WinForms.Guna2Button btnThem;
-        private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Button btnThanhToan;
         private Guna.UI2.WinForms.Guna2Button btnSua;
         private Guna.UI2.WinForms.Guna2Button btnXoa;
         private Guna.UI2.WinForms.Guna2Button btnDatPhong;
@@ -493,5 +527,6 @@
         private Guna.UI2.WinForms.Guna2TextBox txtTienTT;
         private System.Windows.Forms.Label label8;
         private Guna.UI2.WinForms.Guna2Button btnLuu;
+        private Guna.UI2.WinForms.Guna2Button btnThoat;
     }
 }

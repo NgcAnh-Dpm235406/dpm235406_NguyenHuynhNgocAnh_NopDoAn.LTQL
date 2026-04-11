@@ -25,6 +25,7 @@ namespace QLKS1.GUI
             cboTrangThai.Items.Add("Trống");
             cboTrangThai.Items.Add("Có khách");
             cboTrangThai.Items.Add("Sửa chữa");
+            cboTrangThai.Items.Add("Đã đặt");
 
             VeSoDoPhong();
         }
@@ -45,16 +46,18 @@ namespace QLKS1.GUI
             foreach (PhongDTO item in danhSachPhong)
             {
                 Guna.UI2.WinForms.Guna2TileButton btn = new Guna.UI2.WinForms.Guna2TileButton();
-                btn.Width = 110; btn.Height = 110; btn.BorderRadius = 8;
+                btn.Width = 80; btn.Height = 80; btn.BorderRadius = 8;
                 btn.Font = new Font("Segoe UI", 9, FontStyle.Bold);
                 btn.Text = item.TenPhong + Environment.NewLine + item.TrangThai;
 
                 if (item.TrangThai == "Trống")
-                    btn.FillColor = Color.FromArgb(46, 204, 113);
+                    btn.FillColor = Color.FromArgb(46, 204, 113); // Xanh lá
                 else if (item.TrangThai == "Có khách")
-                    btn.FillColor = Color.FromArgb(231, 76, 60);
+                    btn.FillColor = Color.FromArgb(231, 76, 60);  // Đỏ
+                else if (item.TrangThai == "Đã đặt")
+                    btn.FillColor = Color.FromArgb(241, 196, 15); // Màu Vàng (Orange/Yellow)
                 else
-                    btn.FillColor = Color.FromArgb(149, 165, 166);
+                    btn.FillColor = Color.FromArgb(149, 165, 166); // Xám (Sửa chữa)
 
                 btn.Click += (s, e) => {
                     maPhongChon = item.MaPhong;
@@ -117,12 +120,11 @@ namespace QLKS1.GUI
             {
                 PhongDTO phong = new PhongDTO();
                 phong.MaPhong = maPhongChon;
-                phong.TenPhong = txtTenPhong.Text;
-                phong.MaLoai = (int)cboLoaiPhong.SelectedValue;
+                phong.TenPhong = txtTenPhong.Text.Trim();
+                phong.MaLoai = cboLoaiPhong.SelectedValue != null ? Convert.ToInt32(cboLoaiPhong.SelectedValue) : 0;
                 phong.TrangThai = cboTrangThai.Text;
 
-                // XỬ LÝ CHUỖI TIỀN AN TOÀN:
-                string cleanMoney = txtTienTT.Text.Replace(" VNĐ", "").Replace(",", "").Trim();
+                string cleanMoney = (txtTienTT.Text ?? "").Replace(" VNĐ", "").Replace(",", "").Trim();
                 if (decimal.TryParse(cleanMoney, out decimal money))
                     phong.TongTien = money;
                 else
@@ -132,6 +134,7 @@ namespace QLKS1.GUI
                 {
                     MessageBox.Show("Cập nhật thành công!");
                     VeSoDoPhong();
+                    ResetForm();
                 }
             }
             catch (Exception ex)
@@ -142,14 +145,12 @@ namespace QLKS1.GUI
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            // 1. Kiểm tra xem người dùng đã chọn phòng nào chưa
+            // legacy: keep as update/save
             if (maPhongChon == -1)
             {
                 MessageBox.Show("Vui lòng chọn phòng cần lưu thông tin!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            // 2. Kiểm tra dữ liệu đầu vào (Validation)
             if (string.IsNullOrEmpty(txtTenPhong.Text.Trim()))
             {
                 MessageBox.Show("Tên phòng không được để trống!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -159,36 +160,24 @@ namespace QLKS1.GUI
 
             try
             {
-                // 3. Khởi tạo đối tượng DTO và gán giá trị từ giao diện
                 PhongDTO phong = new PhongDTO();
                 phong.MaPhong = maPhongChon;
                 phong.TenPhong = txtTenPhong.Text.Trim();
-                phong.MaLoai = (int)cboLoaiPhong.SelectedValue;
-
-                // Lấy trạng thái từ ComboBox
+                phong.MaLoai = cboLoaiPhong.SelectedValue != null ? Convert.ToInt32(cboLoaiPhong.SelectedValue) : 0;
                 phong.TrangThai = cboTrangThai.Text;
 
-                // Xử lý chuỗi tiền tệ (Bỏ "VNĐ" và dấu phẩy để tránh lỗi ép kiểu)
-                string cleanMoney = txtTienTT.Text.Replace(" VNĐ", "").Replace(",", "").Trim();
+                string cleanMoney = (txtTienTT.Text ?? "").Replace(" VNĐ", "").Replace(",", "").Trim();
                 if (decimal.TryParse(cleanMoney, out decimal money))
-                {
                     phong.TongTien = money;
-                }
                 else
-                {
                     phong.TongTien = 0;
-                }
 
-                // 4. Gọi DAO để thực hiện cập nhật vào CSDL
                 if (PhongDAO.SuaPhong(phong))
                 {
                     MessageBox.Show($"Đã lưu thay đổi cho phòng {phong.TenPhong} thành công!", "Thông báo");
-
-                    // Cập nhật lại sơ đồ phòng để hiển thị màu sắc mới
                     VeSoDoPhong();
-
-                    // Sau khi lưu xong nên mở khóa lại các ô để tránh bị mờ
                     MoKhoaTatCaO();
+                    ResetForm();
                 }
                 else
                 {
@@ -200,23 +189,83 @@ namespace QLKS1.GUI
                 MessageBox.Show("Đã xảy ra lỗi: " + ex.Message, "Lỗi hệ thống");
             }
         }
+
+        // New: booking handler
+        private void btnDatPhong_Click(object sender, EventArgs e)
+        {
+            if (maPhongChon == -1)
+            {
+                MessageBox.Show("Vui lòng chọn phòng cần đặt trước khi đặt!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Prevent booking if already occupied or under repair
+            string currentStatus = cboTrangThai.Text;
+            if (currentStatus == "Có khách")
+            {
+                MessageBox.Show("Phòng đang có khách, không thể đặt.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (currentStatus == "Sửa chữa")
+            {
+                MessageBox.Show("Phòng đang sửa chữa, không thể đặt.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (currentStatus == "Đã đặt")
+            {
+                MessageBox.Show("Phòng đã được đặt trước đó.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Confirm booking
+            var dr = MessageBox.Show($"Bạn có muốn đặt phòng [{txtTenPhong.Text}] không?", "Xác nhận đặt", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (dr != DialogResult.Yes) return;
+
+            try
+            {
+                PhongDTO phong = new PhongDTO();
+                phong.MaPhong = maPhongChon;
+                phong.TenPhong = txtTenPhong.Text.Trim();
+                phong.MaLoai = cboLoaiPhong.SelectedValue != null ? Convert.ToInt32(cboLoaiPhong.SelectedValue) : 0;
+                phong.TrangThai = "Đã đặt";
+
+                string cleanMoney = (txtTienTT.Text ?? "").Replace(" VNĐ", "").Replace(",", "").Trim();
+                if (decimal.TryParse(cleanMoney, out decimal money))
+                    phong.TongTien = money;
+                else
+                    phong.TongTien = 0;
+
+                if (PhongDAO.SuaPhong(phong))
+                {
+                    MessageBox.Show("Đặt phòng thành công!", "Thông báo");
+                    VeSoDoPhong();
+                    ResetForm();
+                }
+                else
+                {
+                    MessageBox.Show("Đặt phòng thất bại! Vui lòng kiểm tra lại.", "Lỗi");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi đặt phòng: " + ex.Message, "Lỗi");
+            }
+        }
+
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            // 1. Kiểm tra mã phòng đã được chọn chưa
             if (maPhongChon == -1)
             {
                 MessageBox.Show("Vui lòng chọn một phòng cụ thể trên sơ đồ trước khi xóa!", "Thông báo");
                 return;
             }
 
-            // 2. Chặn xóa phòng đang có khách (Tránh lỗi khóa ngoại với bảng PhieuThue)
             if (cboTrangThai.Text == "Có khách")
             {
                 MessageBox.Show("Phòng đang có khách ở, không thể xóa dữ liệu này!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
 
-            // 3. Xác nhận xóa
             DialogResult dr = MessageBox.Show($"Bạn có thực sự muốn xóa phòng [{txtTenPhong.Text}] khỏi hệ thống?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (dr == DialogResult.Yes)
@@ -272,6 +321,50 @@ namespace QLKS1.GUI
             else { MoKhoaTatCaO(); }
         }
 
-        
+        private void btnThanhToan_Click(object sender, EventArgs e)
+        {
+            // 1. Kiểm tra xem người dùng đã chọn phòng chưa
+            if (maPhongChon == -1)
+            {
+                MessageBox.Show("Vui lòng chọn phòng cần thanh toán trên sơ đồ!", "Thông báo");
+                return;
+            }
+
+            // 2. Chỉ cho phép thanh toán khi phòng đang có khách
+            if (cboTrangThai.Text != "Có khách")
+            {
+                MessageBox.Show("Chỉ có thể thanh toán cho phòng đang ở trạng thái 'Có khách'!", "Lỗi");
+                return;
+            }
+
+            // 3. Xác nhận thanh toán
+            string tenPhong = txtTenPhong.Text;
+            string tongTien = txtTienTT.Text; // Lấy số tiền đang hiển thị
+
+            DialogResult dr = MessageBox.Show($"Bạn có xác nhận thanh toán cho {tenPhong}?\nSố tiền: {tongTien}",
+                                              "Xác nhận thanh toán", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (dr == DialogResult.Yes)
+            {
+                // 4. Gọi DAO để cập nhật Database
+                if (PhongDAO.ThanhToanPhong(maPhongChon))
+                {
+                    MessageBox.Show($"Thanh toán thành công cho {tenPhong}!", "Thành công");
+
+                    // 5. Cập nhật lại giao diện
+                    VeSoDoPhong(); // Vẽ lại sơ đồ để phòng chuyển sang màu xanh (Trống)
+                    ResetForm();   // Làm sạch các ô nhập liệu
+                }
+                else
+                {
+                    MessageBox.Show("Thanh toán thất bại, vui lòng kiểm tra lại kết nối Database!");
+                }
+            }
+        }
+
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

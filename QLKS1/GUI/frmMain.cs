@@ -23,17 +23,17 @@ namespace QLKS1.GUI
         private void OpenChildForm(Form childForm)
         {
             // Xóa các control cũ trong Main Panel (ví dụ đặt tên là pnlMainContent)
-            if (pnlMainContent.Controls.Count > 0)
+            if (pnlNoiDungChinh.Controls.Count > 0)
             {
-                pnlMainContent.Controls.Clear();
+                pnlNoiDungChinh.Controls.Clear();
             }
 
             childForm.TopLevel = false; // Thiết lập Form con không phải là cửa sổ cấp cao nhất
             childForm.FormBorderStyle = FormBorderStyle.None; // Bỏ viền Form con
             childForm.Dock = DockStyle.Fill; // Để Form con lấp đầy Main Panel
 
-            pnlMainContent.Controls.Add(childForm); // Thêm Form con vào Panel
-            pnlMainContent.Tag = childForm;
+            pnlNoiDungChinh.Controls.Add(childForm); // Thêm Form con vào Panel
+            pnlNoiDungChinh.Tag = childForm;
             childForm.BringToFront();
             childForm.Show();
         }
@@ -137,6 +137,22 @@ namespace QLKS1.GUI
             pnlNoiDungChinh.Tag = formCon;
             formCon.BringToFront();
             formCon.Show();
+        }
+
+        private void btnQuanlyp_Click(object sender, EventArgs e)
+        {
+            lblTieuDe.Text = "QUẢN LÝ PHÒNG";
+
+            // Khởi tạo Form con
+            frmQuanLyPhong f = new frmQuanLyPhong();
+
+            // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
+            OpenChildForm(f);
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

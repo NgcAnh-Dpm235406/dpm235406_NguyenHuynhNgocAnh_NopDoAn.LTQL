@@ -8,7 +8,6 @@ namespace QLKS1.DAO
 {
     public class PhongDAO
     {
-        // Singleton Instance (Giữ lại để bạn có thể gọi theo cách cũ nếu muốn)
         private static PhongDAO instance;
         public static PhongDAO Instance
         {
@@ -18,90 +17,80 @@ namespace QLKS1.DAO
 
         private PhongDAO() { }
 
-        // 1. Hàm lấy danh sách phòng (Có JOIN để lấy đầy đủ thông tin loại phòng)
+        // 1. Lấy danh sách phòng
         public static List<PhongDTO> LayDanhSachPhong()
         {
             List<PhongDTO> danhSach = new List<PhongDTO>();
 
-            // Cập nhật câu truy vấn lấy thêm SoNgay, SoGio và TongTien
-            string query = @"SELECT p.*, lp.TenLoai, lp.GiaNgay, lp.GiaGio, lp.SoNgay, lp.SoGio 
-                             FROM Phong p 
-                             INNER JOIN LoaiPhong lp ON p.MaLoai = lp.MaLoai";
+            // Sửa lại chuỗi query trong hàm LayDanhSachPhong()
+            string query = @"SELECT p.MaPhong, p.TenPhong, p.MaLoai, p.TrangThai, p.TongTien, 
+                        lp.TenLoai, lp.GiaNgay, lp.GiaGio, lp.SoNgay, lp.SoGio 
+                 FROM Phong p 
+                 INNER JOIN LoaiPhong lp ON p.MaLoai = lp.MaLoai";
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            DataTable data = DataProvider.TruyVanLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
+            // SỬA LỖI: Chỉ truyền câu query, DataProvider sẽ tự lo phần kết nối
+            DataTable data = DataProvider.TruyVanLayDuLieu(query);
 
-            foreach (DataRow item in data.Rows)
+            if (data != null)
             {
-                danhSach.Add(new PhongDTO(item));
+                foreach (DataRow item in data.Rows)
+                {
+                    danhSach.Add(new PhongDTO(item));
+                }
             }
             return danhSach;
         }
 
-        // 2. Hàm Thêm phòng
+        // 2. Thêm phòng
         public static bool ThemPhong(PhongDTO phong)
         {
-            // Bổ sung thêm TongTien mặc định khi thêm phòng mới
             string query = string.Format(@"INSERT INTO Phong (TenPhong, MaLoai, TrangThai, TongTien) 
                                            VALUES (N'{0}', {1}, N'{2}', {3})",
                                            phong.TenPhong, phong.MaLoai, phong.TrangThai, phong.TongTien);
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
+            // SỬA LỖI: Không truyền biến 'con' vào đây nữa
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
 
-        // 3. Hàm Sửa phòng
+        // 3. Sửa phòng
         public static bool SuaPhong(PhongDTO phong)
         {
-            // Câu lệnh SQL phải khớp với các cột trong Database QLKS2 mà bạn đã sửa
             string query = string.Format(@"UPDATE Phong 
-                                   SET TenPhong = N'{0}', MaLoai = {1}, TrangThai = N'{2}', TongTien = {3} 
-                                   WHERE MaPhong = {4}",
+                                           SET TenPhong = N'{0}', MaLoai = {1}, TrangThai = N'{2}', TongTien = {3} 
+                                           WHERE MaPhong = {4}",
                                            phong.TenPhong, phong.MaLoai, phong.TrangThai, phong.TongTien, phong.MaPhong);
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool result = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return result;
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
 
-        // 4. Hàm Xóa phòng
+        // 4. Xóa phòng
         public static bool XoaPhong(int maPhong)
         {
             string query = string.Format(@"DELETE FROM Phong WHERE MaPhong = {0}", maPhong);
-
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
 
-        // 5. Hàm cập nhật riêng Tổng tiền (Dùng khi khách dùng thêm dịch vụ hoặc tính tiền)
-        public static bool CapNhatTongTien(int maPhong, decimal tongTienMoi)
-        {
-            string query = string.Format("UPDATE Phong SET TongTien = {0} WHERE MaPhong = {1}", tongTienMoi, maPhong);
-
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
-        }
-
+        // 5. Kiểm tra trùng tên
         public static bool KiemTraTrungTenPhong(string tenPhong)
         {
-            // Truy vấn đếm số lượng phòng có tên giống với tên nhập vào
             string query = string.Format("SELECT COUNT(*) FROM Phong WHERE TenPhong = N'{0}'", tenPhong);
+            DataTable result = DataProvider.TruyVanLayDuLieu(query);
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            DataTable result = DataProvider.TruyVanLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
+            if (result != null && result.Rows.Count > 0)
+            {
+                int count = int.Parse(result.Rows[0][0].ToString());
+                return count > 0;
+            }
+            return false;
+        }
 
-            // Nếu kết quả trả về > 0 nghĩa là đã bị trùng
-            int count = int.Parse(result.Rows[0][0].ToString());
-            return count > 0;
+        // Hàm xử lý thanh toán: Đưa trạng thái về 'Trống' và tiền về 0
+        public static bool ThanhToanPhong(int maPhong)
+        {
+            // Câu lệnh SQL cập nhật đồng thời trạng thái và tổng tiền
+            string query = string.Format("UPDATE Phong SET TrangThai = N'Trống', TongTien = 0 WHERE MaPhong = {0}", maPhong);
+
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
     }
 }

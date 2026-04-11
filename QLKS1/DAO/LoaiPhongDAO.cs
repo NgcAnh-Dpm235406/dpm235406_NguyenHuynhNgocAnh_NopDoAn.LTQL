@@ -2,9 +2,6 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace QLKS1.DAO
 {
@@ -16,14 +13,13 @@ namespace QLKS1.DAO
         public static DataTable LayDanhSachLoaiPhong()
         {
             string query = "SELECT * FROM LoaiPhong";
-            SqlConnection con = DataProvider.MoKetNoi();
-            DataTable data = DataProvider.TruyVanLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return data;
+            
+            // SỬA LỖI: Chỉ truyền câu query
+            return DataProvider.TruyVanLayDuLieu(query);
         }
 
         /// <summary>
-        /// Thêm mới một loại phòng (bao gồm định mức ngày/giờ)
+        /// Thêm mới một loại phòng
         /// </summary>
         public static bool ThemLoaiPhong(string tenLoai, decimal giaNgay, decimal giaGio, int soNgay, int soGio)
         {
@@ -31,10 +27,8 @@ namespace QLKS1.DAO
                 "INSERT INTO LoaiPhong (TenLoai, GiaNgay, GiaGio, SoNgay, SoGio) VALUES (N'{0}', {1}, {2}, {3}, {4})",
                 tenLoai, giaNgay, giaGio, soNgay, soGio);
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
+            // SỬA LỖI: Bỏ truyền tham số 'con'
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
 
         /// <summary>
@@ -46,22 +40,17 @@ namespace QLKS1.DAO
                 "UPDATE LoaiPhong SET TenLoai = N'{0}', GiaNgay = {1}, GiaGio = {2}, SoNgay = {3}, SoGio = {4} WHERE MaLoai = {5}",
                 tenLoai, giaNgay, giaGio, soNgay, soGio, maLoai);
 
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
 
         /// <summary>
-        /// Xóa loại phòng (Lưu ý: Chỉ xóa được khi không có phòng nào thuộc loại này)
+        /// Xóa loại phòng
         /// </summary>
         public static bool XoaLoaiPhong(int maLoai)
         {
             string query = string.Format("DELETE FROM LoaiPhong WHERE MaLoai = {0}", maLoai);
-            SqlConnection con = DataProvider.MoKetNoi();
-            bool kq = DataProvider.TruyVanKhongLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
-            return kq;
+            
+            return DataProvider.TruyVanKhongLayDuLieu(query);
         }
     }
 }

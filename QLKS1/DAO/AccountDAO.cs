@@ -3,9 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace QLKS1.DAO
 {
@@ -21,17 +18,15 @@ namespace QLKS1.DAO
         private AccountDAO() { }
 
         /// <summary>
-        /// Hàm đăng nhập: Kiểm tra tài khoản và trả về đối tượng AccountDTO
+        /// Hàm đăng nhập: Kiểm tra tài khoản
         /// </summary>
         public AccountDTO Login(string user, string pass)
         {
-            // 1. Cập nhật câu truy vấn dùng đúng tên bảng TaiKhoan trong SQL mới
-            string query = string.Format("SELECT * FROM TaiKhoan WHERE TenDangNhap = '{0}' AND MatKhau = '{1}' AND TrangThai = 1", user, pass);
+            // 1. Câu truy vấn
+            string query = string.Format("SELECT * FROM TaiKhoan WHERE TenDangNhap = N'{0}' AND MatKhau = N'{1}' AND TrangThai = 1", user, pass);
 
-            // 2. SỬA LỖI: Sử dụng phương thức tĩnh của DataProvider để đồng bộ dự án
-            SqlConnection con = DataProvider.MoKetNoi();
-            DataTable result = DataProvider.TruyVanLayDuLieu(query, con);
-            DataProvider.DongKetNoi(con);
+            // 2. SỬA LỖI: Chỉ truyền query, bỏ biến con và các dòng MoKetNoi/DongKetNoi
+            DataTable result = DataProvider.TruyVanLayDuLieu(query);
 
             // 3. Kiểm tra kết quả
             if (result != null && result.Rows.Count > 0)
