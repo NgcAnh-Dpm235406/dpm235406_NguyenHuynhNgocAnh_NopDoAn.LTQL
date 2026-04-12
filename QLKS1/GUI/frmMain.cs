@@ -181,5 +181,16 @@ namespace QLKS1.GUI
             // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
             OpenChildForm(f);
         }
+
+        private void btnHoaDon_Click_1(object sender, EventArgs e)
+        {
+            lblTieuDe.Text = "HÓA ĐƠN";
+
+            // Khởi tạo Form con
+            frmHoaDon f = new frmHoaDon();
+
+            // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
+            OpenChildForm(f);
+        }
     }
 }

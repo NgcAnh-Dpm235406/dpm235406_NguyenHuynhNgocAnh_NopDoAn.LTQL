@@ -32,20 +32,18 @@ namespace QLKS1.DAO
         }
 
         // 3. Hàm lấy danh sách phòng để hiển thị lên DataGridView
-       
+
+        // Trong TongQuanDAO.cs
         public static DataTable LayDanhSachPhongTongQuan()
         {
-            // Alias TenKhachHang AS HoTen để khớp với DataPropertyName trong grid
             string query = @"SELECT P.MaPhong, P.TenPhong, L.TenLoai, 
-                            KH.TenKhachHang AS HoTen, PT.NgayCheckOutDuKien, P.TrangThai
+                            KH.HoTen, PT.NgayCheckOutDuKien, P.TrangThai
                      FROM Phong P
                      INNER JOIN LoaiPhong L ON P.MaLoai = L.MaLoai
                      LEFT JOIN PhieuThue PT ON P.MaPhong = PT.MaPhong AND PT.TrangThai = N'Chưa thanh toán'
-                     LEFT JOIN KhachHang KH ON PT.MaKhachHang = KH.MaKhachHang";
+                     LEFT JOIN KhachHang KH ON PT.MaKH = KH.MaKH"; // Dùng HoTen và MaKH cho đúng SQL
 
-            // Use DataProvider's existing method that manages connection internally
-            DataTable dt = DataProvider.TruyVanLayDuLieu(query);
-            return dt;
+            return DataProvider.TruyVanLayDuLieu(query);
         }
     }
 }

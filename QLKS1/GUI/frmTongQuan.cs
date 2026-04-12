@@ -76,5 +76,10 @@ namespace QLKS1.GUI
                 else if (tt == "Đã đặt") e.CellStyle.ForeColor = System.Drawing.Color.Orange;
             }
         }
+
+        private void dgvPhong_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

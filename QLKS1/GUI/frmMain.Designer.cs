@@ -151,6 +151,7 @@
             this.btnHoaDon.TabIndex = 8;
             this.btnHoaDon.Text = "Hóa đơn";
             this.btnHoaDon.TextOffset = new System.Drawing.Point(0, -17);
+            this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click_1);
             // 
             // btnKhachHang
             // 

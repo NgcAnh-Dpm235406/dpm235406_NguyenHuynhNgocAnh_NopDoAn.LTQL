@@ -88,6 +88,7 @@
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.Size = new System.Drawing.Size(449, 529);
             this.guna2Panel1.TabIndex = 1;
+            this.guna2Panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.guna2Panel1_Paint);
             // 
             // txtTenPhong
             // 
@@ -102,10 +103,11 @@
             this.txtTenPhong.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtTenPhong.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtTenPhong.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtTenPhong.Location = new System.Drawing.Point(136, 12);
+            this.txtTenPhong.Location = new System.Drawing.Point(134, 25);
             this.txtTenPhong.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTenPhong.Name = "txtTenPhong";
             this.txtTenPhong.PlaceholderText = "";
+            this.txtTenPhong.ReadOnly = true;
             this.txtTenPhong.SelectedText = "";
             this.txtTenPhong.Size = new System.Drawing.Size(258, 29);
             this.txtTenPhong.TabIndex = 14;
@@ -123,7 +125,7 @@
             this.btnLuu.FillColor = System.Drawing.Color.White;
             this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnLuu.ForeColor = System.Drawing.Color.Black;
-            this.btnLuu.Location = new System.Drawing.Point(38, 457);
+            this.btnLuu.Location = new System.Drawing.Point(27, 433);
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(91, 41);
             this.btnLuu.TabIndex = 32;
@@ -143,7 +145,7 @@
             this.txtTienTT.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtTienTT.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtTienTT.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtTienTT.Location = new System.Drawing.Point(125, 360);
+            this.txtTienTT.Location = new System.Drawing.Point(134, 328);
             this.txtTienTT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtTienTT.Name = "txtTienTT";
             this.txtTienTT.PlaceholderText = "";
@@ -155,7 +157,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(25, 340);
+            this.label8.Location = new System.Drawing.Point(9, 333);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(114, 16);
             this.label8.TabIndex = 30;
@@ -173,7 +175,7 @@
             this.cboTrangThai.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cboTrangThai.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cboTrangThai.ItemHeight = 30;
-            this.cboTrangThai.Location = new System.Drawing.Point(136, 290);
+            this.cboTrangThai.Location = new System.Drawing.Point(134, 280);
             this.cboTrangThai.Name = "cboTrangThai";
             this.cboTrangThai.Size = new System.Drawing.Size(258, 36);
             this.cboTrangThai.TabIndex = 29;
@@ -191,7 +193,7 @@
             this.txtGio.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtGio.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtGio.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtGio.Location = new System.Drawing.Point(136, 247);
+            this.txtGio.Location = new System.Drawing.Point(134, 237);
             this.txtGio.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGio.Name = "txtGio";
             this.txtGio.PlaceholderText = "";
@@ -203,7 +205,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(75, 251);
+            this.label7.Location = new System.Drawing.Point(78, 242);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(49, 16);
             this.label7.TabIndex = 27;
@@ -222,7 +224,7 @@
             this.txtNgay.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtNgay.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtNgay.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtNgay.Location = new System.Drawing.Point(136, 199);
+            this.txtNgay.Location = new System.Drawing.Point(134, 195);
             this.txtNgay.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtNgay.Name = "txtNgay";
             this.txtNgay.PlaceholderText = "";
@@ -234,7 +236,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(65, 206);
+            this.label6.Location = new System.Drawing.Point(68, 203);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(60, 16);
             this.label6.TabIndex = 25;
@@ -253,7 +255,7 @@
             this.txtGiaGio.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtGiaGio.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtGiaGio.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtGiaGio.Location = new System.Drawing.Point(136, 152);
+            this.txtGiaGio.Location = new System.Drawing.Point(134, 152);
             this.txtGiaGio.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGiaGio.Name = "txtGiaGio";
             this.txtGiaGio.PlaceholderText = "";
@@ -265,7 +267,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(31, 158);
+            this.label5.Location = new System.Drawing.Point(36, 161);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(94, 16);
             this.label5.TabIndex = 23;
@@ -283,7 +285,7 @@
             this.btnDatPhong.FillColor = System.Drawing.Color.White;
             this.btnDatPhong.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDatPhong.ForeColor = System.Drawing.Color.Black;
-            this.btnDatPhong.Location = new System.Drawing.Point(296, 457);
+            this.btnDatPhong.Location = new System.Drawing.Point(278, 433);
             this.btnDatPhong.Name = "btnDatPhong";
             this.btnDatPhong.Size = new System.Drawing.Size(114, 41);
             this.btnDatPhong.TabIndex = 22;
@@ -303,7 +305,7 @@
             this.btnSua.FillColor = System.Drawing.Color.White;
             this.btnSua.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnSua.ForeColor = System.Drawing.Color.Black;
-            this.btnSua.Location = new System.Drawing.Point(280, 401);
+            this.btnSua.Location = new System.Drawing.Point(267, 374);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(91, 41);
             this.btnSua.TabIndex = 21;
@@ -323,7 +325,7 @@
             this.btnXoa.FillColor = System.Drawing.Color.White;
             this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnXoa.ForeColor = System.Drawing.Color.Black;
-            this.btnXoa.Location = new System.Drawing.Point(177, 401);
+            this.btnXoa.Location = new System.Drawing.Point(164, 374);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(91, 41);
             this.btnXoa.TabIndex = 20;
@@ -343,7 +345,7 @@
             this.btnThem.FillColor = System.Drawing.Color.White;
             this.btnThem.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnThem.ForeColor = System.Drawing.Color.Black;
-            this.btnThem.Location = new System.Drawing.Point(68, 401);
+            this.btnThem.Location = new System.Drawing.Point(58, 374);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(91, 41);
             this.btnThem.TabIndex = 19;
@@ -362,7 +364,7 @@
             this.btnThanhToan.FillColor = System.Drawing.Color.White;
             this.btnThanhToan.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnThanhToan.ForeColor = System.Drawing.Color.Black;
-            this.btnThanhToan.Location = new System.Drawing.Point(152, 457);
+            this.btnThanhToan.Location = new System.Drawing.Point(135, 433);
             this.btnThanhToan.Name = "btnThanhToan";
             this.btnThanhToan.Size = new System.Drawing.Size(121, 41);
             this.btnThanhToan.TabIndex = 18;
@@ -381,7 +383,7 @@
             this.cboLoaiPhong.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cboLoaiPhong.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cboLoaiPhong.ItemHeight = 30;
-            this.cboLoaiPhong.Location = new System.Drawing.Point(136, 56);
+            this.cboLoaiPhong.Location = new System.Drawing.Point(134, 64);
             this.cboLoaiPhong.Name = "cboLoaiPhong";
             this.cboLoaiPhong.Size = new System.Drawing.Size(258, 36);
             this.cboLoaiPhong.TabIndex = 17;
@@ -399,7 +401,7 @@
             this.txtGiaNgay.FocusedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtGiaNgay.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtGiaNgay.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.txtGiaNgay.Location = new System.Drawing.Point(136, 109);
+            this.txtGiaNgay.Location = new System.Drawing.Point(134, 111);
             this.txtGiaNgay.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.txtGiaNgay.Name = "txtGiaNgay";
             this.txtGiaNgay.PlaceholderText = "";
@@ -412,7 +414,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(45, 67);
+            this.label4.Location = new System.Drawing.Point(53, 77);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(77, 16);
             this.label4.TabIndex = 7;
@@ -422,7 +424,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(19, 116);
+            this.label3.Location = new System.Drawing.Point(24, 119);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(105, 16);
             this.label3.TabIndex = 5;
@@ -431,7 +433,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(55, 301);
+            this.label2.Location = new System.Drawing.Point(63, 295);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(70, 16);
             this.label2.TabIndex = 3;
@@ -440,7 +442,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(47, 16);
+            this.label1.Location = new System.Drawing.Point(53, 33);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(75, 16);
             this.label1.TabIndex = 1;
@@ -505,7 +507,7 @@
         private Guna.UI2.WinForms.Guna2TextBox txtTienTT;
         private System.Windows.Forms.Label label8;
         private Guna.UI2.WinForms.Guna2Button btnLuu;
-        private Guna.UI2.WinForms.Guna2TextBox txtMaKH;
-        private System.Windows.Forms.Label label9;
+        //private Guna.UI2.WinForms.Guna2TextBox txtMaKH;
+        //private System.Windows.Forms.Label label9;
     }
 }

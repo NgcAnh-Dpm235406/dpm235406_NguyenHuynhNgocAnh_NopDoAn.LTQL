@@ -423,5 +423,10 @@ namespace QLKS1.GUI
         {
 
         }
+
+        private void guna2Panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
