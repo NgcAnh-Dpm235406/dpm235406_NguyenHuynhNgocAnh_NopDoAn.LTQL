@@ -48,20 +48,10 @@ namespace QLKS1.GUI
         {
             // Gọi BUS để lấy dữ liệu từ SQL
             DataTable dt = KhachHangBUS.LayDanhSachKhachHang();
-
             // Đổ dữ liệu vào bảng
             dgvKhachHang.DataSource = dt;
 
-            // (Tùy chọn) Chỉnh tiêu đề cột cho đẹp giống thiết kế của bạn
-            if (dgvKhachHang.Columns.Count > 0)
-            {
-                dgvKhachHang.Columns["MaKH"].HeaderText = "Mã KH";
-                dgvKhachHang.Columns["HoTen"].HeaderText = "Tên khách hàng";
-                dgvKhachHang.Columns["CCCD"].HeaderText = "CCCD";
-                dgvKhachHang.Columns["SDT"].HeaderText = "SĐT";
-                dgvKhachHang.Columns["DiaChi"].HeaderText = "Địa chỉ";
-                dgvKhachHang.Columns["QuocTich"].HeaderText = "Quốc tịch";
-            }
+            dgvKhachHang.AutoGenerateColumns = false;
         }
 
         private void btnThem_Click(object sender, EventArgs e)

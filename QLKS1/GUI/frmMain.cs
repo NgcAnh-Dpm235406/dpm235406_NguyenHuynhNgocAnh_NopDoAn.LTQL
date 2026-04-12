@@ -176,7 +176,7 @@ namespace QLKS1.GUI
             lblTieuDe.Text = "KHÁCH HÀNG";
 
             // Khởi tạo Form con
-            frmTongQuan f = new frm();
+            frmKhachHang f = new frmKhachHang();
 
             // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
             OpenChildForm(f);
