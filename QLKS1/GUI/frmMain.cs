@@ -78,7 +78,7 @@ namespace QLKS1.GUI
         {
             // Mở Form Dashboard(Bạn cần tạo Form này trước)
             lblTieuDe.Text = "THỐNG KÊ";
-            OpenChildForm(new frmThongKe());
+            //OpenChildForm(new frmThongKe());
         }
 
         private void btnTaiKhoan_Click(object sender, EventArgs e)
@@ -90,23 +90,31 @@ namespace QLKS1.GUI
 
         private void frmMain_Load(object sender, EventArgs e)
         {
-            // Giả sử bạn đã nhận đối tượng loginAccount từ Form Login
-            // loginAccount được khai báo ở đầu class: public AccountDTO loginAccount;
-
+            /// 1. Kiểm tra nếu loginAccount tồn tại
             if (loginAccount != null)
             {
-                // Kiểm tra loại tài khoản (so sánh với tên loại trong CSDL của bạn)
-                if (loginAccount.LoaiTaiKhoan != "Admin")
-                {
-                    // Ẩn Panel chứa các nút Quản trị
-                    //pnlAdminMenu.Visible = false;
-                }
-            }
-
-            if (loginAccount != null)
-            {
-                // Hiển thị họ tên từ DTO lên Header
+                // Hiển thị họ tên lên giao diện
                 lblHoTen.Text = "Xin chào, " + loginAccount.HoTen;
+
+                // 2. Thực hiện phân quyền
+                PhanQuyenHeThong();
+            }
+        }
+
+        private void PhanQuyenHeThong()
+        {
+            // Nếu KHÔNG PHẢI Admin
+            if (loginAccount.LoaiTaiKhoan != "Admin")
+            {
+                // Ẩn các chức năng nhạy cảm
+                btnTaiKhoan.Visible = false;
+                //btnThongKe.Visible = false;
+            }
+            else
+            {
+                // Là Admin thì hiển thị tất cả
+                btnTaiKhoan.Visible = true;
+                //btnThongKe.Visible = true;
             }
         }
 
@@ -150,10 +158,7 @@ namespace QLKS1.GUI
             OpenChildForm(f);
         }
 
-        private void lblTieuDe_Click(object sender, EventArgs e)
-        {
-
-        }
+        
 
         private void btnTongQuan_Click_1(object sender, EventArgs e)
         {
@@ -161,6 +166,17 @@ namespace QLKS1.GUI
 
             // Khởi tạo Form con
             frmTongQuan f = new frmTongQuan();
+
+            // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
+            OpenChildForm(f);
+        }
+
+        private void btnKhachHang_Click_1(object sender, EventArgs e)
+        {
+            lblTieuDe.Text = "KHÁCH HÀNG";
+
+            // Khởi tạo Form con
+            frmTongQuan f = new frm();
 
             // Gọi hàm để nhúng vào Panel (nhớ kiểm tra tên Panel bên trong hàm này)
             OpenChildForm(f);

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace QLKS1.GUI
@@ -27,6 +28,12 @@ namespace QLKS1.GUI
             cboTrangThai.Items.Add("Sửa chữa");
             cboTrangThai.Items.Add("Đã đặt");
 
+            // Đảm bảo các ô nhập liệu được mở khóa khi form load
+            MoKhoaTatCaO();
+
+            // Đặt lại form về trạng thái mặc định
+            ResetForm();
+
             VeSoDoPhong();
         }
 
@@ -43,36 +50,37 @@ namespace QLKS1.GUI
             flpDanhSachPhong.Controls.Clear();
             List<PhongDTO> danhSachPhong = PhongDAO.LayDanhSachPhong();
 
-            foreach (PhongDTO item in danhSachPhong)
+            foreach (PhongDTO phongHienTai in danhSachPhong) // Dùng tên biến rõ ràng
             {
+                // Tạo biến tạm để lưu thông tin phòng này, tránh lỗi lambda
+                PhongDTO item = phongHienTai;
+
                 Guna.UI2.WinForms.Guna2TileButton btn = new Guna.UI2.WinForms.Guna2TileButton();
-                btn.Width = 80; btn.Height = 80; btn.BorderRadius = 8;
-                btn.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+                btn.Width =80; btn.Height =80; btn.BorderRadius =8;
+                btn.Font = new Font("Segoe UI",9, FontStyle.Bold);
                 btn.Text = item.TenPhong + Environment.NewLine + item.TrangThai;
 
-                if (item.TrangThai == "Trống")
-                    btn.FillColor = Color.FromArgb(46, 204, 113); // Xanh lá
-                else if (item.TrangThai == "Có khách")
-                    btn.FillColor = Color.FromArgb(231, 76, 60);  // Đỏ
-                else if (item.TrangThai == "Đã đặt")
-                    btn.FillColor = Color.FromArgb(241, 196, 15); // Màu Vàng (Orange/Yellow)
-                else
-                    btn.FillColor = Color.FromArgb(149, 165, 166); // Xám (Sửa chữa)
+                // Đổ màu dựa theo trạng thái
+                if (item.TrangThai == "Trống") btn.FillColor = Color.FromArgb(46,204,113);
+                else if (item.TrangThai == "Có khách") btn.FillColor = Color.FromArgb(231,76,60);
+                else if (item.TrangThai == "Đã đặt") btn.FillColor = Color.FromArgb(241,196,15);
+                else btn.FillColor = Color.FromArgb(149,165,166);
 
                 btn.Click += (s, e) => {
                     maPhongChon = item.MaPhong;
                     txtTenPhong.Text = item.TenPhong;
                     cboLoaiPhong.Text = item.TenLoai;
 
-                    // --- SỬA LỖI: Mở khóa tất cả các ô trước khi đổ dữ liệu mới ---
+                    // Mở khóa trước khi đổ dữ liệu để tránh TextChanged khóa ngược lại
                     MoKhoaTatCaO();
 
                     txtGiaNgay.Text = item.GiaNgay.ToString("N0");
                     txtGiaGio.Text = item.GiaGio.ToString("N0");
                     txtNgay.Text = item.SoNgay.ToString();
                     txtGio.Text = item.SoGio.ToString();
-                    cboTrangThai.SelectedItem = item.TrangThai; // Dùng SelectedItem thay vì Text
-                    txtTienTT.Text = item.TongTien.ToString("N0") + " VNĐ";
+                    cboTrangThai.SelectedItem = item.TrangThai;
+                    // Compute temporary total from fields
+                    TinhTienTamTinh();
                 };
                 flpDanhSachPhong.Controls.Add(btn);
             }
@@ -85,6 +93,33 @@ namespace QLKS1.GUI
             txtGiaGio.Enabled = true; txtGio.Enabled = true;
             txtGiaNgay.FillColor = Color.White; txtNgay.FillColor = Color.White;
             txtGiaGio.FillColor = Color.White; txtGio.FillColor = Color.White;
+
+            // Đảm bảo các textbox cơ bản cũng được bật
+            txtTenPhong.Enabled = true;
+            cboLoaiPhong.Enabled = true;
+            cboTrangThai.Enabled = true;
+            txtTienTT.Enabled = true;
+        }
+
+        // Tính tổng tiền tạm tính: giaNgay * soNgay + giaGio * soGio
+        void TinhTienTamTinh()
+        {
+            decimal giaNgay =0m, giaGio =0m;
+            decimal soNgay =0m, soGio =0m;
+            var nfi = CultureInfo.CurrentCulture.NumberFormat;
+
+            // Parse prices which may contain thousand separators
+            string sGiaNgay = (txtGiaNgay.Text ?? "").Replace(" VNĐ", "").Trim();
+            string sGiaGio = (txtGiaGio.Text ?? "").Replace(" VNĐ", "").Trim();
+            decimal.TryParse(sGiaNgay, NumberStyles.Number, CultureInfo.CurrentCulture, out giaNgay);
+            decimal.TryParse(sGiaGio, NumberStyles.Number, CultureInfo.CurrentCulture, out giaGio);
+
+            // Parse days/hours
+            decimal.TryParse((txtNgay.Text ?? "").Trim(), NumberStyles.Number, CultureInfo.CurrentCulture, out soNgay);
+            decimal.TryParse((txtGio.Text ?? "").Trim(), NumberStyles.Number, CultureInfo.CurrentCulture, out soGio);
+
+            decimal tong = giaNgay * soNgay + giaGio * soGio;
+            txtTienTT.Text = tong.ToString("N0", CultureInfo.CurrentCulture) + " VNĐ";
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -226,14 +261,14 @@ namespace QLKS1.GUI
                 PhongDTO phong = new PhongDTO();
                 phong.MaPhong = maPhongChon;
                 phong.TenPhong = txtTenPhong.Text.Trim();
-                phong.MaLoai = cboLoaiPhong.SelectedValue != null ? Convert.ToInt32(cboLoaiPhong.SelectedValue) : 0;
+                phong.MaLoai = cboLoaiPhong.SelectedValue != null ? Convert.ToInt32(cboLoaiPhong.SelectedValue) :0;
                 phong.TrangThai = "Đã đặt";
 
                 string cleanMoney = (txtTienTT.Text ?? "").Replace(" VNĐ", "").Replace(",", "").Trim();
                 if (decimal.TryParse(cleanMoney, out decimal money))
                     phong.TongTien = money;
                 else
-                    phong.TongTien = 0;
+                    phong.TongTien =0;
 
                 if (PhongDAO.SuaPhong(phong))
                 {
@@ -297,18 +332,22 @@ namespace QLKS1.GUI
             txtNgay.Clear();
             txtGio.Clear();
             txtTienTT.Text = "0 VNĐ";
-            cboTrangThai.SelectedIndex = 0; // Đưa về mặc định "Trống"
+            cboTrangThai.SelectedIndex =0; // Đưa về mặc định "Trống"
             MoKhoaTatCaO(); // Mở khóa các ô bị mờ để sẵn sàng nhập phòng mới
         }
 
         private void txtGiaGio_TextChanged(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtGiaGio.Text) && txtGiaGio.Text != "0")
+            if (txtGiaGio.Focused && !string.IsNullOrEmpty(txtGiaGio.Text) && txtGiaGio.Text != "0")
             {
-                txtGiaNgay.Enabled = false; txtNgay.Enabled = false;
-                txtGiaNgay.FillColor = Color.LightGray; txtNgay.FillColor = Color.LightGray;
+                txtGiaNgay.Enabled = false;
+                txtGiaNgay.FillColor = Color.LightGray;
             }
-            else { MoKhoaTatCaO(); }
+            else if (string.IsNullOrEmpty(txtGiaGio.Text) || txtGiaGio.Text == "0")
+            {
+                MoKhoaTatCaO();
+            }
+            TinhTienTamTinh();
         }
 
         private void txtGiaNgay_TextChanged(object sender, EventArgs e)
@@ -319,6 +358,17 @@ namespace QLKS1.GUI
                 txtGiaGio.FillColor = Color.LightGray; txtGio.FillColor = Color.LightGray;
             }
             else { MoKhoaTatCaO(); }
+            TinhTienTamTinh();
+        }
+
+        private void txtNgay_TextChanged(object sender, EventArgs e)
+        {
+            TinhTienTamTinh();
+        }
+
+        private void txtGio_TextChanged(object sender, EventArgs e)
+        {
+            TinhTienTamTinh();
         }
 
         private void btnThanhToan_Click(object sender, EventArgs e)
@@ -346,14 +396,16 @@ namespace QLKS1.GUI
 
             if (dr == DialogResult.Yes)
             {
-                // 4. Gọi DAO để cập nhật Database
+                //4. Gọi DAO để cập nhật Database
                 if (PhongDAO.ThanhToanPhong(maPhongChon))
                 {
+                    // mark rental as paid
+                    //PhieuThueDAO.ThanhToanPhieuThue(maPhongChon);
                     MessageBox.Show($"Thanh toán thành công cho {tenPhong}!", "Thành công");
 
-                    // 5. Cập nhật lại giao diện
+                    //5. Cập nhật lại giao diện
                     VeSoDoPhong(); // Vẽ lại sơ đồ để phòng chuyển sang màu xanh (Trống)
-                    ResetForm();   // Làm sạch các ô nhập liệu
+                    ResetForm(); // Làm sạch các ô nhập liệu
                 }
                 else
                 {
@@ -363,6 +415,11 @@ namespace QLKS1.GUI
         }
 
         private void btnThoat_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
         {
 
         }

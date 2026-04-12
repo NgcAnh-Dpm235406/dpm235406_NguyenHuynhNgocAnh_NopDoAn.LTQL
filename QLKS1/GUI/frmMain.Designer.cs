@@ -30,28 +30,28 @@
         {
             this.pnThanhBen = new Guna.UI2.WinForms.Guna2Panel();
             this.pnlMainContent = new Guna.UI2.WinForms.Guna2Panel();
-            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.plnTieuDe = new Guna.UI2.WinForms.Guna2Panel();
-            this.lblHoTen = new System.Windows.Forms.Label();
-            this.lblTieuDe = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.pnlNoiDungChinh = new System.Windows.Forms.Panel();
-            this.btnDangXuat = new Guna.UI2.WinForms.Guna2Button();
-            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
             this.btnTaiKhoan = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnDichVu = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnHoaDon = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnKhachHang = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnQuanlyp = new Guna.UI2.WinForms.Guna2TileButton();
             this.btnTongQuan = new Guna.UI2.WinForms.Guna2TileButton();
+            this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.plnTieuDe = new Guna.UI2.WinForms.Guna2Panel();
+            this.btnDangXuat = new Guna.UI2.WinForms.Guna2Button();
+            this.lblHoTen = new System.Windows.Forms.Label();
+            this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
+            this.lblTieuDe = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.pnlNoiDungChinh = new System.Windows.Forms.Panel();
             this.pnThanhBen.SuspendLayout();
             this.pnlMainContent.SuspendLayout();
             this.guna2Panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.plnTieuDe.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pnThanhBen
@@ -82,116 +82,6 @@
             this.pnlMainContent.Name = "pnlMainContent";
             this.pnlMainContent.Size = new System.Drawing.Size(194, 357);
             this.pnlMainContent.TabIndex = 7;
-            // 
-            // guna2Panel1
-            // 
-            this.guna2Panel1.BackColor = System.Drawing.Color.LightBlue;
-            this.guna2Panel1.Controls.Add(this.label2);
-            this.guna2Panel1.Controls.Add(this.label1);
-            this.guna2Panel1.Controls.Add(this.pictureBox1);
-            this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
-            this.guna2Panel1.Name = "guna2Panel1";
-            this.guna2Panel1.Size = new System.Drawing.Size(194, 93);
-            this.guna2Panel1.TabIndex = 0;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label2.Location = new System.Drawing.Point(109, 48);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(52, 23);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Hotel";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label1.Location = new System.Drawing.Point(80, 19);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 20);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Phượng Hoàng";
-            // 
-            // plnTieuDe
-            // 
-            this.plnTieuDe.BackColor = System.Drawing.Color.LightCyan;
-            this.plnTieuDe.BorderThickness = 1;
-            this.plnTieuDe.Controls.Add(this.btnDangXuat);
-            this.plnTieuDe.Controls.Add(this.lblHoTen);
-            this.plnTieuDe.Controls.Add(this.guna2PictureBox1);
-            this.plnTieuDe.Controls.Add(this.lblTieuDe);
-            this.plnTieuDe.Dock = System.Windows.Forms.DockStyle.Top;
-            this.plnTieuDe.Location = new System.Drawing.Point(194, 0);
-            this.plnTieuDe.Name = "plnTieuDe";
-            this.plnTieuDe.Size = new System.Drawing.Size(875, 71);
-            this.plnTieuDe.TabIndex = 1;
-            // 
-            // lblHoTen
-            // 
-            this.lblHoTen.AutoSize = true;
-            this.lblHoTen.Location = new System.Drawing.Point(505, 33);
-            this.lblHoTen.Name = "lblHoTen";
-            this.lblHoTen.Size = new System.Drawing.Size(123, 19);
-            this.lblHoTen.TabIndex = 2;
-            this.lblHoTen.Text = "Xin chào: Admin";
-            // 
-            // lblTieuDe
-            // 
-            this.lblTieuDe.BackColor = System.Drawing.Color.Transparent;
-            this.lblTieuDe.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDe.Location = new System.Drawing.Point(22, 31);
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(188, 21);
-            this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "TỔNG QUAN HÔM NAY";
-            this.lblTieuDe.Click += new System.EventHandler(this.lblTieuDe_Click);
-            // 
-            // pnlNoiDungChinh
-            // 
-            this.pnlNoiDungChinh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlNoiDungChinh.Location = new System.Drawing.Point(194, 71);
-            this.pnlNoiDungChinh.Name = "pnlNoiDungChinh";
-            this.pnlNoiDungChinh.Padding = new System.Windows.Forms.Padding(10);
-            this.pnlNoiDungChinh.Size = new System.Drawing.Size(875, 538);
-            this.pnlNoiDungChinh.TabIndex = 2;
-            // 
-            // btnDangXuat
-            // 
-            this.btnDangXuat.BorderColor = System.Drawing.Color.Gray;
-            this.btnDangXuat.BorderRadius = 8;
-            this.btnDangXuat.BorderThickness = 1;
-            this.btnDangXuat.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnDangXuat.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnDangXuat.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnDangXuat.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnDangXuat.FillColor = System.Drawing.Color.Gainsboro;
-            this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnDangXuat.ForeColor = System.Drawing.Color.Black;
-            this.btnDangXuat.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(235)))), ((int)(((byte)(238)))));
-            this.btnDangXuat.Image = global::QLKS1.Properties.Resources.THOAT_removebg_preview;
-            this.btnDangXuat.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnDangXuat.Location = new System.Drawing.Point(724, 19);
-            this.btnDangXuat.Name = "btnDangXuat";
-            this.btnDangXuat.Size = new System.Drawing.Size(98, 40);
-            this.btnDangXuat.TabIndex = 3;
-            this.btnDangXuat.Text = "Logout";
-            this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
-            // 
-            // guna2PictureBox1
-            // 
-            this.guna2PictureBox1.Image = global::QLKS1.Properties.Resources.QTV_removebg_preview;
-            this.guna2PictureBox1.ImageRotate = 0F;
-            this.guna2PictureBox1.Location = new System.Drawing.Point(644, 4);
-            this.guna2PictureBox1.Name = "guna2PictureBox1";
-            this.guna2PictureBox1.Size = new System.Drawing.Size(74, 66);
-            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.guna2PictureBox1.TabIndex = 1;
-            this.guna2PictureBox1.TabStop = false;
             // 
             // btnTaiKhoan
             // 
@@ -284,6 +174,7 @@
             this.btnKhachHang.TabIndex = 7;
             this.btnKhachHang.Text = "Khách hàng";
             this.btnKhachHang.TextOffset = new System.Drawing.Point(0, -15);
+            this.btnKhachHang.Click += new System.EventHandler(this.btnKhachHang_Click_1);
             // 
             // btnQuanlyp
             // 
@@ -335,6 +226,40 @@
             this.btnTongQuan.TextOffset = new System.Drawing.Point(0, -15);
             this.btnTongQuan.Click += new System.EventHandler(this.btnTongQuan_Click_1);
             // 
+            // guna2Panel1
+            // 
+            this.guna2Panel1.BackColor = System.Drawing.Color.LightBlue;
+            this.guna2Panel1.Controls.Add(this.label2);
+            this.guna2Panel1.Controls.Add(this.label1);
+            this.guna2Panel1.Controls.Add(this.pictureBox1);
+            this.guna2Panel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.guna2Panel1.Location = new System.Drawing.Point(0, 0);
+            this.guna2Panel1.Name = "guna2Panel1";
+            this.guna2Panel1.Size = new System.Drawing.Size(194, 93);
+            this.guna2Panel1.TabIndex = 0;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label2.Location = new System.Drawing.Point(109, 48);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(52, 23);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "Hotel";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.label1.Location = new System.Drawing.Point(80, 19);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(114, 20);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Phượng Hoàng";
+            // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::QLKS1.Properties.Resources.logoph_removebg_preview;
@@ -344,6 +269,81 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // plnTieuDe
+            // 
+            this.plnTieuDe.BackColor = System.Drawing.Color.LightCyan;
+            this.plnTieuDe.BorderThickness = 1;
+            this.plnTieuDe.Controls.Add(this.btnDangXuat);
+            this.plnTieuDe.Controls.Add(this.lblHoTen);
+            this.plnTieuDe.Controls.Add(this.guna2PictureBox1);
+            this.plnTieuDe.Controls.Add(this.lblTieuDe);
+            this.plnTieuDe.Dock = System.Windows.Forms.DockStyle.Top;
+            this.plnTieuDe.Location = new System.Drawing.Point(194, 0);
+            this.plnTieuDe.Name = "plnTieuDe";
+            this.plnTieuDe.Size = new System.Drawing.Size(875, 71);
+            this.plnTieuDe.TabIndex = 1;
+            // 
+            // btnDangXuat
+            // 
+            this.btnDangXuat.BorderColor = System.Drawing.Color.Gray;
+            this.btnDangXuat.BorderRadius = 8;
+            this.btnDangXuat.BorderThickness = 1;
+            this.btnDangXuat.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnDangXuat.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnDangXuat.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnDangXuat.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnDangXuat.FillColor = System.Drawing.Color.Gainsboro;
+            this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDangXuat.ForeColor = System.Drawing.Color.Black;
+            this.btnDangXuat.HoverState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(235)))), ((int)(((byte)(238)))));
+            this.btnDangXuat.Image = global::QLKS1.Properties.Resources.THOAT_removebg_preview;
+            this.btnDangXuat.ImageSize = new System.Drawing.Size(40, 40);
+            this.btnDangXuat.Location = new System.Drawing.Point(724, 19);
+            this.btnDangXuat.Name = "btnDangXuat";
+            this.btnDangXuat.Size = new System.Drawing.Size(98, 40);
+            this.btnDangXuat.TabIndex = 3;
+            this.btnDangXuat.Text = "Logout";
+            this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
+            // 
+            // lblHoTen
+            // 
+            this.lblHoTen.AutoSize = true;
+            this.lblHoTen.Location = new System.Drawing.Point(505, 33);
+            this.lblHoTen.Name = "lblHoTen";
+            this.lblHoTen.Size = new System.Drawing.Size(123, 19);
+            this.lblHoTen.TabIndex = 2;
+            this.lblHoTen.Text = "Xin chào: Admin";
+            // 
+            // guna2PictureBox1
+            // 
+            this.guna2PictureBox1.Image = global::QLKS1.Properties.Resources.QTV_removebg_preview;
+            this.guna2PictureBox1.ImageRotate = 0F;
+            this.guna2PictureBox1.Location = new System.Drawing.Point(644, 4);
+            this.guna2PictureBox1.Name = "guna2PictureBox1";
+            this.guna2PictureBox1.Size = new System.Drawing.Size(74, 66);
+            this.guna2PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.guna2PictureBox1.TabIndex = 1;
+            this.guna2PictureBox1.TabStop = false;
+            // 
+            // lblTieuDe
+            // 
+            this.lblTieuDe.BackColor = System.Drawing.Color.Transparent;
+            this.lblTieuDe.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDe.Location = new System.Drawing.Point(22, 31);
+            this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Size = new System.Drawing.Size(188, 21);
+            this.lblTieuDe.TabIndex = 0;
+            this.lblTieuDe.Text = "TỔNG QUAN HÔM NAY";
+            // 
+            // pnlNoiDungChinh
+            // 
+            this.pnlNoiDungChinh.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlNoiDungChinh.Location = new System.Drawing.Point(194, 71);
+            this.pnlNoiDungChinh.Name = "pnlNoiDungChinh";
+            this.pnlNoiDungChinh.Padding = new System.Windows.Forms.Padding(10);
+            this.pnlNoiDungChinh.Size = new System.Drawing.Size(875, 538);
+            this.pnlNoiDungChinh.TabIndex = 2;
             // 
             // frmMain
             // 
@@ -363,10 +363,10 @@
             this.pnlMainContent.ResumeLayout(false);
             this.guna2Panel1.ResumeLayout(false);
             this.guna2Panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.plnTieuDe.ResumeLayout(false);
             this.plnTieuDe.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.guna2PictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
